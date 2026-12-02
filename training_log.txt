@@ -1,0 +1,22 @@
+CineMatch build log
+===================
+Dataset      : CMU Movie Summaries Corpus (Carnegie Mellon University) -
+               movie.metadata.tsv + plot_summaries.txt (Wikipedia plots).
+Filtering    : plot summary >= 400 chars, year >= 1960, has box office
+               and genres; ranked by box-office revenue, de-duplicated.
+Catalog size : 450 movies
+TF-IDF       : TfidfVectorizer(stop_words='english', max_features=20000,
+               sublinear_tf=True) over (genres x6 + first 800 chars of plot
+               summary; weighting tuned so genre + premise dominate over
+               full-plot word overlap)
+Similarity   : cosine (linear kernel), precomputed (450, 450) float32
+Files        : model/movies.json (186 KB),
+               model/sim.npz (0.71 MB)
+
+Sanity checks (top recommendations)
+  The Matrix -> The Matrix Revolutions, The Matrix Reloaded, The Last Airbender, Lethal Weapon 4, Charlie's Angels
+  Inception -> Unbreakable, Hannibal, Shutter Island, Fatal Attraction, Super 8
+  The Dark Knight -> Batman, Batman Forever, Batman Begins, The Dark Knight Rises, Batman & Robin
+  Titanic -> Kingdom of Heaven, Shakespeare in Love, The Last Samurai, Robin Hood: Prince of Thieves, The Curious Case of Benjamin Button
+  Toy Story -> Toy Story 2, Toy Story 3, Shrek 2, Monsters, Inc., A Bug's Life
+  Pulp Fiction -> Ocean's Twelve, My Big Fat Greek Wedding, American Gangster, The Departed, Juno
